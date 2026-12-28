@@ -2,8 +2,8 @@ import { env } from "./lib/env";
 import { prisma } from "./lib/prisma";
 import { app } from "./app";
 
-const server = app.listen(env.PORT, () => {
-  console.log(`MedFlow API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+const server = app.listen(env.PORT, "0.0.0.0", () => {
+  console.log(`MedFlow API listening on http://0.0.0.0:${env.PORT} (${env.NODE_ENV})`);
 });
 
 async function shutdown(signal: string) {
