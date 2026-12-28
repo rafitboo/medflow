@@ -12,6 +12,10 @@ import sessionRoutes from "./routes/sessions";
 import appointmentRoutes from "./routes/appointments";
 import queueRoutes from "./routes/queue";
 import notificationRoutes from "./routes/notifications";
+import labOrderRoutes from "./routes/labOrders";
+import invoiceRoutes from "./routes/invoices";
+import analyticsRoutes from "./routes/analytics";
+import auditLogRoutes from "./routes/auditLogs";
 
 export function createApp() {
   const app = express();
@@ -42,6 +46,10 @@ export function createApp() {
   app.use("/api/appointments", appointmentRoutes);
   app.use("/api/queue", queueRoutes);
   app.use("/api/notifications", notificationRoutes);
+  app.use("/api/lab-orders", labOrderRoutes);
+  app.use("/api/invoices", invoiceRoutes);
+  app.use("/api/analytics", analyticsRoutes);
+  app.use("/api/audit-logs", auditLogRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({
