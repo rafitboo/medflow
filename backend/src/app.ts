@@ -1,8 +1,10 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./lib/env";
 import { AppError } from "./lib/errors";
+import { openApiSpec } from "./docs/openapi";
 import { errorHandler } from "./middleware/errorHandler";
 import healthRoutes from "./routes/health";
 import authRoutes from "./routes/auth";
@@ -20,7 +22,7 @@ import auditLogRoutes from "./routes/auditLogs";
 export function createApp() {
   const app = express();
 
-  app.use(helmet());
+  app.use(helmet({ contentSecurityPolicy: false }));
   app.use(
     cors({
       origin(origin, callback) {
@@ -37,6 +39,15 @@ export function createApp() {
     })
   );
   app.use(express.json({ limit: "1mb" }));
+
+  app.get("/api/docs.json", (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.use(
+    "/api/docs",
+    swaggerUi.serve,
+    swaggerUi.setup(openApiSpec, { customSiteTitle: "MedFlow API Docs" })
+  );
 
   app.use("/api", healthRoutes);
   app.use("/api/auth", authRoutes);
