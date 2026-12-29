@@ -113,7 +113,7 @@ Frontend runs at `http://localhost:3000`.
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Yes | Base URL of the MedFlow Express API (no trailing slash) |
+| `NEXT_PUBLIC_API_URL` | Yes | Base URL of the MedFlow Express API |
 
 ---
 
